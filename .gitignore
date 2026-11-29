@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Local database
+*.db
+*.sqlite3
+
+# User uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# macOS
+.DS_Store
+
+# Environment variables
+.env

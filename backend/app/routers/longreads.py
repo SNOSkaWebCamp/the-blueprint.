@@ -471,3 +471,41 @@ def publish_longread(
     db.refresh(longread)
 
     return longread
+
+
+@router.delete("/api/v1/longreads/{longread_id}")
+def delete_longread(
+    longread_id: int,
+    x_user_id: int = Header(..., alias="X-User-Id"),
+    db: Session = Depends(get_db),
+):
+    longread = db.query(Longread).filter(
+        Longread.id == longread_id
+    ).first()
+
+    if longread is None or longread.author_id != x_user_id:
+        raise HTTPException(
+            status_code=404,
+            detail="Longread not found",
+        )
+
+    cover_path = longread.cover_path
+
+    # Удаляем лонгрид и связанные с ним блоки
+    db.delete(longread)
+    db.commit()
+
+    # Удаляем файл обложки, если он больше нигде не используется
+    if cover_path:
+        another_longread = db.query(Longread).filter(
+            Longread.cover_path == cover_path
+        ).first()
+
+        if another_longread is None:
+            uploads_dir = Path(__file__).resolve().parents[2] / "uploads"
+            cover_file = uploads_dir / Path(cover_path).name
+
+            if cover_file.is_file():
+                cover_file.unlink()
+
+    return {"message": "Longread deleted successfully"}

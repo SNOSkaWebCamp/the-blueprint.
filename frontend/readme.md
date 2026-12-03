@@ -1,16 +1,112 @@
-# React + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend проекта «Кампус» — пользовательский интерфейс платформы для создания и публикации гайдов и лонгридов.
 
-Currently, two official plugins are available:
+## Технологии
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- React Router
 
-## React Compiler
+## Структура проекта
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── data/
+│   ├── pages/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── Dockerfile
+├── package.json
+├── package-lock.json
+└── vite.config.js
+```
 
-## Expanding the ESLint configuration
+## Установка и локальный запуск
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Для запуска необходим Node.js и npm.
+
+1. Перейдите в папку Frontend:
+
+```bash
+cd frontend
+```
+
+2. Установите зависимости:
+
+```bash
+npm ci
+```
+
+3. Запустите сервер разработки:
+
+```bash
+npm run dev
+```
+
+После запуска приложение будет доступно по адресу:
+
+http://localhost:5173
+
+## Доступные команды
+
+Запуск режима разработки:
+
+```bash
+npm run dev
+```
+
+Сборка проекта:
+
+```bash
+npm run build
+```
+
+Проверка кода:
+
+```bash
+npm run lint
+```
+
+Предварительный просмотр production-сборки:
+
+```bash
+npm run preview
+```
+
+## Запуск через Docker
+
+Frontend можно запустить вместе с Backend из корневой папки проекта:
+
+```bash
+docker compose up --build
+```
+
+После запуска интерфейс будет доступен по адресу:
+
+http://localhost:5173
+
+Для остановки контейнеров используйте:
+
+```bash
+docker compose down
+```
+
+## Связь с Backend
+
+Backend API доступен по адресу:
+
+http://localhost:8002
+
+Интерактивная документация API:
+
+http://localhost:8002/docs
+
+Подробное описание API находится в файле [../backend/API.md](../backend/API.md).

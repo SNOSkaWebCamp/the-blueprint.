@@ -348,7 +348,7 @@ export default function App() {
                 <label className="bg-[#2A3F68] hover:bg-[#1e2f50] text-white rounded-md h-44 flex flex-col items-center justify-center cursor-pointer transition overflow-hidden relative">
                   {coverPath ? (
                     <img
-                      src={`${API_URL}${coverPath}`}
+                      src={`${API_URL.replace(/\/$/, '')}/${coverPath.replace(/^\/+/, '')}`}
                       alt="Обложка"
                       className="w-full h-full object-cover"
                     />
@@ -433,7 +433,7 @@ export default function App() {
             <div className="flex-1 max-w-3xl w-full">
               {selectedArticle.cover_path ? (
                 <img
-                  src={`${API_URL}${selectedArticle.cover_path}`}
+                 src={`${API_URL.replace(/\/$/, '')}/${selectedArticle.cover_path.replace(/^\/+/, '')}`}
                   alt={selectedArticle.title}
                   className="w-full h-64 object-cover rounded-sm mb-4"
                 />
